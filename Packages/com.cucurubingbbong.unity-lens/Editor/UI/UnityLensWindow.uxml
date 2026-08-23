@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
+    <ui:VisualElement name="unity-lens-root" class="unity-lens-root">
+        <ui:VisualElement class="unity-lens-toolbar">
+            <ui:Label text="Unity Lens" class="unity-lens-toolbar__title" />
+            <ui:Label text="Object insight, in context" class="unity-lens-toolbar__caption" />
+            <ui:VisualElement class="unity-lens-spacer" />
+            <ui:Button name="unity-lens-settings" text="Settings" class="unity-lens-toolbar__action" />
+        </ui:VisualElement>
+        <ui:VisualElement class="unity-lens-body">
+            <ui:VisualElement name="unity-lens-sidebar" class="unity-lens-sidebar">
+                <ui:Label text="WORKSPACE" class="unity-lens-sidebar__eyebrow" />
+                <ui:Button name="nav-inspect" text="Inspect" class="unity-lens-sidebar__button unity-lens-sidebar__button--active" />
+                <ui:Button name="nav-references" text="References" class="unity-lens-sidebar__button" />
+                <ui:Button name="nav-changes" text="Changes" class="unity-lens-sidebar__button" />
+                <ui:Button name="nav-watch" text="Watch" class="unity-lens-sidebar__button" />
+                <ui:Button name="nav-compare" text="Compare" class="unity-lens-sidebar__button" />
+                <ui:Button name="nav-bookmarks" text="Bookmarks" class="unity-lens-sidebar__button" />
+                <ui:VisualElement class="unity-lens-spacer" />
+                <ui:Label text="V1.0" class="unity-lens-sidebar__version" />
+            </ui:VisualElement>
+            <ui:VisualElement name="unity-lens-content" class="unity-lens-content">
+                <ui:VisualElement name="unity-lens-empty-state" class="unity-lens-empty-state">
+                    <ui:Label text="No Object Selected" class="unity-lens-empty-state__title" />
+                    <ui:Label text="Select a GameObject, Component, or asset to inspect it with Unity Lens." class="unity-lens-empty-state__body" />
+                </ui:VisualElement>
+                <ui:ScrollView name="unity-lens-detail" class="unity-lens-detail">
+                    <ui:VisualElement class="unity-lens-object-header">
+                        <ui:VisualElement class="unity-lens-object-header__identity">
+                            <ui:Label name="unity-lens-object-name" text="Object" class="unity-lens-object-name" />
+                            <ui:Label name="unity-lens-object-type" text="Type" class="unity-lens-object-type" />
+                        </ui:VisualElement>
+                        <ui:Label name="unity-lens-status" text="Healthy" class="unity-lens-status unity-lens-status--healthy" />
+                    </ui:VisualElement>
+                    <ui:Label name="unity-lens-summary" text="" class="unity-lens-summary" />
+                    <ui:VisualElement class="unity-lens-divider" />
+                    <ui:Label text="Overview" class="unity-lens-section-title" />
+                    <ui:VisualElement name="unity-lens-metadata" class="unity-lens-metadata" />
+                    <ui:VisualElement name="unity-lens-warning-section" class="unity-lens-section">
+                        <ui:Label text="Warnings" class="unity-lens-section-title" />
+                        <ui:ListView name="unity-lens-warnings" class="unity-lens-list unity-lens-warning-list" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="unity-lens-component-section" class="unity-lens-section">
+                        <ui:Label text="Components" class="unity-lens-section-title" />
+                        <ui:ListView name="unity-lens-components" class="unity-lens-list unity-lens-component-list" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
