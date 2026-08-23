@@ -4,6 +4,9 @@
   "displayName": "Unity Lens",
   "description": "Unity 객체의 상태와 참조 관계를 기존 에디터 흐름 안에서 빠르게 확인합니다.",
   "unity": "2022.3",
+  "documentationUrl": "https://github.com/cucurubingbbong/UnityLens/blob/main/Packages/com.cucurubingbbong.unity-lens/Documentation~/unity-lens.md",
+  "changelogUrl": "https://github.com/cucurubingbbong/UnityLens/blob/main/Packages/com.cucurubingbbong.unity-lens/CHANGELOG.md",
+  "licensesUrl": "https://github.com/cucurubingbbong/UnityLens/blob/main/Packages/com.cucurubingbbong.unity-lens/LICENSE.md",
   "keywords": [
     "editor",
     "inspection",
