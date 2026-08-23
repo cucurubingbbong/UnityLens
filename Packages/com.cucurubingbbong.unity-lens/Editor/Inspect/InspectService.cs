@@ -7,6 +7,18 @@ namespace Cucurubingbbong.UnityLens.Editor
 {
     internal sealed class InspectService
     {
+        private readonly ObjectWarningAnalyzer warningAnalyzer;
+
+        internal InspectService()
+            : this(new ObjectWarningAnalyzer())
+        {
+        }
+
+        internal InspectService(ObjectWarningAnalyzer warningAnalyzer)
+        {
+            this.warningAnalyzer = warningAnalyzer;
+        }
+
         internal InspectSnapshot Inspect(SelectionContext context)
         {
             if (!context.Target || context.Kind == SelectionKind.None)
@@ -31,11 +43,12 @@ namespace Cucurubingbbong.UnityLens.Editor
                         context.Target.GetType().Name,
                         "Unsupported",
                         Array.Empty<InspectMetadata>(),
-                        Array.Empty<ComponentSummary>());
+                        Array.Empty<ComponentSummary>(),
+                        Array.Empty<InspectWarning>());
             }
         }
 
-        private static InspectSnapshot InspectGameObject(GameObject target, string typeName)
+        private InspectSnapshot InspectGameObject(GameObject target, string typeName)
         {
             var componentObjects = target.GetComponents<Component>();
             var components = new List<ComponentSummary>(componentObjects.Length);
@@ -70,10 +83,17 @@ namespace Cucurubingbbong.UnityLens.Editor
                 new InspectMetadata("Components", componentObjects.Length.ToString())
             };
 
-            return new InspectSnapshot(target.name, typeName, "Healthy", metadata, components);
+            var warnings = warningAnalyzer.Analyze(target);
+            return new InspectSnapshot(
+                target.name,
+                typeName,
+                warnings.Count == 0 ? "Healthy" : "Warning",
+                metadata,
+                components,
+                warnings);
         }
 
-        private static InspectSnapshot InspectAsset(UnityEngine.Object target)
+        private InspectSnapshot InspectAsset(UnityEngine.Object target)
         {
             var path = AssetDatabase.GetAssetPath(target);
             var metadata = new[]
@@ -82,12 +102,14 @@ namespace Cucurubingbbong.UnityLens.Editor
                 new InspectMetadata("Type", target.GetType().Name)
             };
 
+            var warnings = warningAnalyzer.Analyze(target);
             return new InspectSnapshot(
                 target.name,
                 target.GetType().Name,
-                "Healthy",
+                warnings.Count == 0 ? "Healthy" : "Warning",
                 metadata,
-                Array.Empty<ComponentSummary>());
+                Array.Empty<ComponentSummary>(),
+                warnings);
         }
     }
 }
