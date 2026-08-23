@@ -64,6 +64,7 @@ namespace Cucurubingbbong.UnityLens.Editor
             var view = new InspectView(rootVisualElement);
             selectionSource = new UnitySelectionSource();
             presenter = new InspectPresenter(selectionSource, new InspectService(), view);
+            new UnityLensUserSettings().LastDestination = "Inspect";
             presenter.Refresh();
 
             rootVisualElement.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
@@ -73,6 +74,11 @@ namespace Cucurubingbbong.UnityLens.Editor
         {
             rootVisualElement.UnregisterCallback<GeometryChangedEvent>(OnGeometryChanged);
             DisposePresenter();
+        }
+
+        internal void RefreshSelection()
+        {
+            presenter?.Refresh();
         }
 
         private void OnGeometryChanged(GeometryChangedEvent changeEvent)
