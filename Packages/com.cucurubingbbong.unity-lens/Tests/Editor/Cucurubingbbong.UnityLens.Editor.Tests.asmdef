@@ -1,0 +1,21 @@
+{
+  "name": "Cucurubingbbong.UnityLens.Editor.Tests",
+  "rootNamespace": "Cucurubingbbong.UnityLens.Editor.Tests",
+  "references": [
+    "Cucurubingbbong.UnityLens.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

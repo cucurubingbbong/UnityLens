@@ -1,0 +1,16 @@
+{
+  "name": "com.cucurubingbbong.unity-lens",
+  "version": "1.0.0",
+  "displayName": "Unity Lens",
+  "description": "Unity 객체의 상태와 참조 관계를 기존 에디터 흐름 안에서 빠르게 확인합니다.",
+  "unity": "2022.3",
+  "keywords": [
+    "editor",
+    "inspection",
+    "references",
+    "debugging"
+  ],
+  "author": {
+    "name": "cucurubingbbong"
+  }
+}

@@ -16,7 +16,7 @@ Unity Lens is an editor-only Unity package that helps developers understand the 
 
 ## Repository and compatibility
 
-The repository is a Unity 6.0 verification project containing an embedded package at `Packages/com.cucurubingbbong.unity-lens`. This keeps the project directly runnable for portfolio review while allowing installation from Git with the package path query.
+The repository is a Unity 6.0 verification project containing an embedded package at `Packages/com.cucurubingbbong.unity-lens`. This keeps the project directly runnable for portfolio review while allowing installation from Git with the package path query. The first complete release is version `1.0.0`.
 
 The verification editor is Unity `6000.0.62f1`, which is installed locally. The package targets Unity `2022.3` or newer and must avoid APIs unavailable in that version. Compatibility is validated in Unity 6.0 first and in the locally installed Unity `2022.3.62f2` before claiming 2022.3 support.
 

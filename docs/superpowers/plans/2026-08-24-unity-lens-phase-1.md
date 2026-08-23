@@ -59,7 +59,7 @@ README.md                                               Portfolio landing page
 - Create: `Packages/com.cucurubingbbong.unity-lens/Editor/Core/UnityLensPackage.cs`
 
 **Interfaces:**
-- Produces: `internal static class UnityLensPackage` with `const string Version = "0.1.0"`.
+- Produces: `internal static class UnityLensPackage` with `const string Version = "1.0.0"`.
 - Produces: editor assembly `Cucurubingbbong.UnityLens.Editor` and test assembly `Cucurubingbbong.UnityLens.Editor.Tests`.
 
 - [ ] **Step 1: Create the minimal Unity project and package manifests**
@@ -69,7 +69,7 @@ Set `ProjectVersion.txt` to `6000.0.62f1`. Set the package manifest fields to:
 ```json
 {
   "name": "com.cucurubingbbong.unity-lens",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "displayName": "Unity Lens",
   "description": "Inspect Unity object state and editor context without leaving the existing workflow.",
   "unity": "2022.3",
@@ -92,7 +92,7 @@ namespace Cucurubingbbong.UnityLens.Editor.Tests
         [Test]
         public void Version_matches_package_manifest()
         {
-            Assert.That(UnityLensPackage.Version, Is.EqualTo("0.1.0"));
+            Assert.That(UnityLensPackage.Version, Is.EqualTo("1.0.0"));
         }
     }
 }
@@ -111,7 +111,7 @@ namespace Cucurubingbbong.UnityLens.Editor
 {
     internal static class UnityLensPackage
     {
-        internal const string Version = "0.1.0";
+        internal const string Version = "1.0.0";
     }
 }
 ```
@@ -643,7 +643,7 @@ Save the clearest real editor capture as `Documentation~/Images/unity-lens-inspe
 
 The root README starts with the actual screenshot and a one-sentence Korean description. It states implemented features without presenting roadmap items as complete, gives the exact Git URL installation steps, explains why the package uses selection snapshots and deterministic warning rules, and lists verified Unity versions from Step 3.
 
-The package README remains concise and installation-focused. `Documentation~/unity-lens.md` explains dashboard navigation, context menus, warning definitions, lifecycle behavior, and removal. Update the changelog under version `0.1.0` with only delivered behavior.
+The package README remains concise and installation-focused. `Documentation~/unity-lens.md` explains dashboard navigation, context menus, warning definitions, lifecycle behavior, and removal. Update the changelog under version `1.0.0` with only delivered behavior.
 
 - [ ] **Step 6: Verify links, package install, and repository metadata**
 
