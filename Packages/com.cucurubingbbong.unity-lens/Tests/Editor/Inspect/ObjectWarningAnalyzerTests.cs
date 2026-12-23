@@ -22,7 +22,11 @@ namespace Cucurubingbbong.UnityLens.Editor.Tests
             try
             {
                 Assert.That(
+#if UNITY_6000_7_OR_NEWER
+                    MissingObjectReferenceWarningRule.IsBroken(target, target.GetEntityId()),
+#else
                     MissingObjectReferenceWarningRule.IsBroken(target, target.GetInstanceID()),
+#endif
                     Is.False);
             }
             finally

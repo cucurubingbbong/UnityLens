@@ -12,6 +12,17 @@ namespace Cucurubingbbong.UnityLens.Editor
             return !value && instanceId != 0;
         }
 
+#if UNITY_6000_7_OR_NEWER
+        /// <summary>참조 대상은 사라지고 식별자만 남은 상태인지</summary>
+        /// <param name="argValue">직렬화된 참조 대상</param>
+        /// <param name="argEntityId">필드에 저장된 엔티티 식별자</param>
+        /// <returns>빈 필드를 제외한 유실 참조 여부</returns>
+        internal static bool IsBroken(UnityEngine.Object argValue, EntityId argEntityId)
+        {
+            return !argValue && argEntityId != EntityId.None;
+        }
+#endif
+
         internal IReadOnlyList<InspectWarning> Analyze(UnityEngine.Object target)
         {
             if (!target)
@@ -40,7 +51,11 @@ namespace Cucurubingbbong.UnityLens.Editor
                     continue;
                 }
 
+#if UNITY_6000_7_OR_NEWER
+                if (!IsBroken(property.objectReferenceValue, property.objectReferenceEntityIdValue))
+#else
                 if (!IsBroken(property.objectReferenceValue, property.objectReferenceInstanceIDValue))
+#endif
                 {
                     continue;
                 }
